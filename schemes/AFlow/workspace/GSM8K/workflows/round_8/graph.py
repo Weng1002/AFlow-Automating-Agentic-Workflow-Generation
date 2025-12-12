@@ -17,7 +17,8 @@ class Workflow:
         self.dataset = dataset
         self.llm = create_llm_instance(llm_config)
         self.custom = operator.Custom(self.llm)
-        self.sc_ensemble = operator.ScEnsemble()
+        self.sc_ensemble = operator.ScEnsemble(self.llm)
+        self.programmer = operator.Programmer(self.llm)
 
     async def __call__(self, problem: str):
         """
@@ -31,5 +32,8 @@ class Workflow:
 
         # Use ScEnsemble to select the most frequent solution
         final_solution = self.sc_ensemble(solutions=solutions, problem=problem)
-        
-        return final_solution['response'], self.llm.get_usage_summary()["total_cost"]
+
+        # Review the final solution using the Programmer operator
+        review = self.programmer(problem=problem, analysis=final_solution['response'])
+
+        return review['output'], self.llm.get_usage_summary()["total_cost"]
