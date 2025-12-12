@@ -1,0 +1,166 @@
+2025-12-11 01:06:15 - Error: .
+ Solution: def words_string(s):
+    import re
+    return re.findall('\\S+', s).
+ Test: def check(candidate):
+
+    # Check some simple cases
+    assert True, "This prints if this assert fails 1 (good for debugging!)"
+    assert candidate("Hi, my name is John") == ["Hi", "my", "name", "is", "John"]
+    assert candidate("One, two, three, four, five, six") == ["One", "two", "three", "four", "five", "six"]
+    assert candidate("Hi, my name") == ["Hi", "my", "name"]
+    assert candidate("One,, two, three, four, five, six,") == ["One", "two", "three", "four", "five", "six"]
+
+    # Check some edge cases that are easy to work out by hand.
+    assert True, "This prints if this assert fails 2 (also good for debugging!)"
+    assert candidate("") == []
+    assert candidate("ahmed     , gamal") == ["ahmed", "gamal"]
+
+
+2025-12-11 01:06:16 - Error: .
+ Solution: def order_by_points(nums):
+
+    def digit_sum(n):
+        return sum((int(d) for d in str(abs(n))))
+    return sorted(nums, key=lambda x: (digit_sum(x), nums.index(x))).
+ Test: def check(candidate):
+
+    # Check some simple cases
+    assert candidate([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]
+    assert candidate([1234,423,463,145,2,423,423,53,6,37,3457,3,56,0,46]) == [0, 2, 3, 6, 53, 423, 423, 423, 1234, 145, 37, 46, 56, 463, 3457]
+    assert candidate([]) == []
+    assert candidate([1, -11, -32, 43, 54, -98, 2, -3]) == [-3, -32, -98, -11, 1, 2, 43, 54]
+    assert candidate([1,2,3,4,5,6,7,8,9,10,11]) == [1, 10, 2, 11, 3, 4, 5, 6, 7, 8, 9]
+    assert candidate([0,6,6,-76,-21,23,4]) == [-76, -21, 0, 4, 23, 6, 6]
+
+    # Check some edge cases that are easy to work out by hand.
+    assert True, "This prints if this assert fails 2 (also good for debugging!)"
+
+
+2025-12-11 01:06:16 - Error: Error.
+ Solution: def max_fill(grid, capacity):
+    total_water = 0
+    for row in grid:
+        total_water += sum(row)
+    if total_water == 0:
+        return 0
+    return math.ceil(total_water / capacity).
+ Test: def check(candidate):
+
+
+    # Check some simple cases
+    assert True, "This prints if this assert fails 1 (good for debugging!)"
+    assert candidate([[0,0,1,0], [0,1,0,0], [1,1,1,1]], 1) == 6, "Error"
+    assert candidate([[0,0,1,1], [0,0,0,0], [1,1,1,1], [0,1,1,1]], 2) == 5, "Error"
+    assert candidate([[0,0,0], [0,0,0]], 5) == 0, "Error"
+
+    # Check some edge cases that are easy to work out by hand.
+    assert True, "This prints if this assert fails 2 (also good for debugging!)"
+    assert candidate([[1,1,1,1], [1,1,1,1]], 2) == 4, "Error"
+    assert candidate([[1,1,1,1], [1,1,1,1]], 9) == 2, "Error"
+
+
+2025-12-11 01:06:45 - Error: .
+ Solution: def string_to_tuple(str1):
+    return tuple(str1).
+ Test: def check():
+    assert string_to_tuple("python 3.0")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')
+    assert string_to_tuple("item1")==('i', 't', 'e', 'm', '1')
+    assert string_to_tuple("15.10")==('1', '5', '.', '1', '0')
+
+2025-12-11 01:06:45 - Error: .
+ Solution: def harmonic_sum(n):
+    if n <= 1:
+        return 0
+    return sum((1 / i for i in range(1, n))).
+ Test: def check():
+    assert math.isclose(harmonic_sum(7), 2.5928571428571425, rel_tol=0.001)
+    assert math.isclose(harmonic_sum(4), 2.083333333333333, rel_tol=0.001)
+    assert math.isclose(harmonic_sum(19), 3.547739657143682, rel_tol=0.001)
+
+2025-12-11 01:06:45 - Error: .
+ Solution: def find_star_num(n):
+    if n < 1:
+        return 0
+    return n * (6 * n - 6 + 2) // 2.
+ Test: def check():
+    assert find_star_num(3) == 37
+    assert find_star_num(4) == 73
+    assert find_star_num(5) == 121
+
+2025-12-11 01:06:46 - Error: .
+ Solution: def sum_div(number):
+    if number < 1:
+        return 0
+    total = 0
+    for i in range(1, number + 1):
+        if number % i == 0:
+            total += i
+    return total.
+ Test: def check():
+    assert sum_div(8)==7
+    assert sum_div(12)==16
+    assert sum_div(7)==1
+
+2025-12-11 01:06:46 - Error: .
+ Solution: import cmath
+def angle_complex(a, b):
+    complex_number = complex(a, b)
+    angle = cmath.phase(complex_number)
+    return angle.
+ Test: def check():
+    assert math.isclose(angle_complex(0,1j), 1.5707963267948966, rel_tol=0.001)
+    assert math.isclose(angle_complex(2,1j), 0.4636476090008061, rel_tol=0.001)
+    assert math.isclose(angle_complex(0,2j), 1.5707963267948966, rel_tol=0.001)
+
+2025-12-11 01:06:46 - Error: .
+ Solution: def dif_Square(n):
+    if n < 0:
+        return False
+    return n % 4 == 0 or n % 4 == 1.
+ Test: def check():
+    assert dif_Square(5) == True
+    assert dif_Square(10) == False
+    assert dif_Square(15) == True
+
+2025-12-11 01:06:46 - Error: .
+ Solution: import re
+def text_match_zero_one(text):
+    pattern = 'a+b+'
+    if re.fullmatch(pattern, text):
+        return 'Match'
+    else:
+        return 'No Match'.
+ Test: def check():
+    assert text_match_zero_one("ac")==False
+    assert text_match_zero_one("dc")==False
+    assert text_match_zero_one("abbbba")==True
+    assert text_match_zero_one("dsabbbba")==True
+    assert text_match_zero_one("asbbbba")==False
+    assert text_match_zero_one("abaaa")==True
+
+2025-12-11 01:06:47 - Error: .
+ Solution: def test_three_equal(x, y, z):
+    count = 0
+    if x == y:
+        count += 1
+    if y == z:
+        count += 1
+    if x == z:
+        count += 1
+    return count.
+ Test: def check():
+    assert test_three_equal(1,1,1) == 3
+    assert test_three_equal(-1,-2,-3) == 0
+    assert test_three_equal(1,2,2) == 2
+
+2025-12-11 01:06:47 - Error: .
+ Solution: def get_max_sum(n):
+    if n < 12:
+        return n
+    return max(get_max_sum(n // 2) + get_max_sum(n // 3) + get_max_sum(n // 4) + get_max_sum(n // 5), n).
+ Test: def check():
+    assert get_max_sum(60) == 106
+    assert get_max_sum(10) == 12
+    assert get_max_sum(2) == 2
+
