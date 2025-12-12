@@ -30,6 +30,6 @@ class Workflow:
             solutions.append(response['response'])
 
         # Use ScEnsemble to select the most frequent solution
-        ensemble_solution = self.sc_ensemble(solutions=solutions, problem=problem)
+        final_solution = self.sc_ensemble(solutions=solutions, problem=problem)
         
-        return ensemble_solution['response'], self.llm.get_usage_summary()["total_cost"]
+        return final_solution['response'], self.llm.get_usage_summary()["total_cost"]

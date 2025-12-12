@@ -23,7 +23,7 @@ class Workflow:
         """
         Implementation of the workflow
         """
-        # Generate multiple solutions using the custom method
+        # Generate multiple solutions using the custom operator
         solutions = []
         for _ in range(3):  # Generate 3 solutions for ensemble
             response = await self.custom(input=problem, instruction=prompt_custom.XXX_PROMPT)

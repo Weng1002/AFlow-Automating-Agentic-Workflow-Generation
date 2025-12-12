@@ -17,7 +17,7 @@ class Workflow:
         self.dataset = dataset
         self.llm = create_llm_instance(llm_config)
         self.custom = operator.Custom(self.llm)
-        self.sc_ensemble = operator.ScEnsemble()
+        self.sc_ensemble = operator.ScEnsemble(self.llm)
 
     async def __call__(self, problem: str):
         """
@@ -25,11 +25,11 @@ class Workflow:
         """
         # Generate multiple solutions using the custom operator
         solutions = []
-        for _ in range(3):  # Generate 3 solutions for ensemble
+        for _ in range(5):  # Generate 5 solutions for ensemble
             response = await self.custom(input=problem, instruction=prompt_custom.XXX_PROMPT)
             solutions.append(response['response'])
 
         # Use ScEnsemble to select the most frequent solution
         final_solution = self.sc_ensemble(solutions=solutions, problem=problem)
-
+        
         return final_solution['response'], self.llm.get_usage_summary()["total_cost"]

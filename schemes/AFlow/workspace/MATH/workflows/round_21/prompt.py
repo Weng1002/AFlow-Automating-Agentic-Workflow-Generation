@@ -1,3 +1,5 @@
 # XXX_PROMPT = """
-# Solve the problem using different approaches and provide the solution.
+#
+# Solve the problem and provide a detailed solution.
+#
 # """

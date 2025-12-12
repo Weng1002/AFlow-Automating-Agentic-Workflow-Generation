@@ -23,13 +23,13 @@ class Workflow:
         """
         Implementation of the workflow
         """
-        # Generate multiple solutions using the custom operator
+        # Generate multiple solutions using the custom method
         solutions = []
-        for _ in range(5):  # Generate 5 solutions for ensemble
+        for _ in range(3):  # Generate 3 solutions for ensemble
             response = await self.custom(input=problem, instruction=prompt_custom.XXX_PROMPT)
             solutions.append(response['response'])
 
-        # Use ScEnsemble to select the most frequent solution
-        ensemble_result = self.sc_ensemble(solutions=solutions, problem=problem)
+        # Use ScEnsemble to select the best solution
+        best_solution = self.sc_ensemble(solutions=solutions, problem=problem)
         
-        return ensemble_result['response'], self.llm.get_usage_summary()["total_cost"]
+        return best_solution['response'], self.llm.get_usage_summary()["total_cost"]

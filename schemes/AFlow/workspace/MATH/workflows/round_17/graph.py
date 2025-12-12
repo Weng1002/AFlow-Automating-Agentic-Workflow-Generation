@@ -29,7 +29,7 @@ class Workflow:
             response = await self.custom(input=problem, instruction=prompt_custom.XXX_PROMPT)
             solutions.append(response['response'])
 
-        # Use ScEnsemble to select the most frequent solution
-        final_solution = self.sc_ensemble(solutions=solutions, problem=problem)
+        # Use ScEnsemble to select the best solution
+        best_solution = self.sc_ensemble(solutions=solutions, problem=problem)
         
-        return final_solution['response'], self.llm.get_usage_summary()["total_cost"]
+        return best_solution['response'], self.llm.get_usage_summary()["total_cost"]

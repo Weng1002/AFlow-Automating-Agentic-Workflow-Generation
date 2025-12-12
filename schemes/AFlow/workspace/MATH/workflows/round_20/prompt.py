@@ -1,3 +1,5 @@
 # XXX_PROMPT = """
-# Solve the problem using logical reasoning and mathematical principles.
+#
+# Solve the problem and provide a detailed solution.
+#
 # """
