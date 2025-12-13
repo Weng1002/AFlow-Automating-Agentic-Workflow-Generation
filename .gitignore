@@ -7,3 +7,4 @@ optimized
 *.pyc
 /workspace
 *.json
+schemes/AFlow/config/config2.yaml
